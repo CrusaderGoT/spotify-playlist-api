@@ -5,7 +5,6 @@ from urllib.parse import urlencode, urlparse, parse_qs
 import base64
 import requests
 import time
-import json
 
 # Create your views here.
 
@@ -99,7 +98,8 @@ def add_tracks(request, access_token, expires_in, refresh_token):
             if playlists.status_code == 200:
                 playlists_dict = playlists.json() # dict data to work with
                 #get list of playlists
-                list_of_playlists = [playlist['name'] for playlist in playlists_dict['items']]
+                print(playlists_dict["items"], playlists.status_code, 'hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee')
+                list_of_playlists = [playlist['name'] for playlist in playlists_dict['items'] if playlist is not None]
                 playlist_name = 'Spotify Lounge'
                 if playlist_name not in list_of_playlists:
                     confirm = input(f"{playlist_name} playlist not found in your playlist\n"
@@ -139,6 +139,7 @@ def add_tracks(request, access_token, expires_in, refresh_token):
                             with open('C:\\Users\\DELL\\Documents\\my progamming folder\\PY\\spotify scrap\\spotify_scrapper\\spotify_playlist\\data\\links.txt', 'r') as fl: 
                                 tracks = fl.read()
                                 tracks = tracks.split()
+                                print(len(tracks))
                                 # loop through the track list in steps of 99.
                                 # in order to add 99 tracks per loop
                                 count = 0
@@ -154,8 +155,9 @@ def add_tracks(request, access_token, expires_in, refresh_token):
                                     }
                                     # make request to add tracks
                                     update_tracks = requests.post(f'https://api.spotify.com/v1/playlists/{playlist_id}/tracks', json=datas, headers=header)
-                                    if update_tracks.status_code == 200:
+                                    if update_tracks.status_code >= 200 and update_tracks.status_code < 300:
                                         print(f'Track added succefully. Loop {count}.')
+                                        time.sleep(3) # sleep for 3 secs to avoid overhead
                                     else:
                                         print(f'Error: Adding track failed during loop {count} for {len(tracks[i: i+100])} tracks')
                                         return an_error_occured(update_tracks)

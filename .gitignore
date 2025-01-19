@@ -2,3 +2,8 @@
 **/__pycache__
 db.sqlite3
 spotify_scrapper/spotify_playlist/data/links.txt
+.vscode
+.spotify_scrap
+newest_links.txt
+.gitignore
+spotify_scrapper/spotify_playlist/data/WhatsApp Chat with SPOTIFY LOUNGE.txt
